@@ -938,7 +938,7 @@ def _site_nav(active: str, date_str: str) -> str:
     to Home or any other dashboard from wherever they land.
 
     `active` is one of: "momentum", "elite", "volume", "rocket", "newrshigh",
-    "stage4", "sme_momentum", "sme_elite".
+    "stage4".
     `date_str` is the scan date in YYYYMMDD form (dashboards for the same
     date live side-by-side in the same folder, so links are relative).
     """
@@ -953,8 +953,6 @@ def _site_nav(active: str, date_str: str) -> str:
         _link("rocket",    f"rocket_dashboard_{date_str}.html",    "amber",   "🚀 Rocket"),
         _link("newrshigh", f"newrshigh_dashboard_{date_str}.html", "rose",    "🔥 New RS High"),
         _link("stage4",    f"stage4_dashboard_{date_str}.html",    "red",     "📉 Stage 4"),
-        _link("sme_momentum", f"sme_momentum_dashboard_{date_str}.html", "violet", "🏷️ SME Momentum"),
-        _link("sme_elite",    f"sme_elite_dashboard_{date_str}.html",    "violet", "🏷️ SME Elite"),
         _link("watchlist",    "../watchlist.html",                      "gold",   "⭐ Watchlist"),
     ])
     return f"""
