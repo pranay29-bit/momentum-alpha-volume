@@ -340,6 +340,7 @@ header h1 {
   border-color: var(--ACCENT1);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ACCENT1) 12%, transparent);
 }
+.mcap-select { width: auto; cursor: pointer; padding-right: 1.6rem; }
 .legend-row { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; }
 .leg { display: flex; align-items: center; gap: .3rem; font-size: .68rem; color: var(--muted); }
 .leg-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
@@ -686,7 +687,7 @@ html { scroll-behavior: smooth; }
     <div class="badge-row">
       <span class="hdr-badge" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)">🔥 RS at 60-day high</span>
       <span class="hdr-badge" style="background:var(--indigo-lt);border-color:var(--indigo-mid);color:var(--indigo)">Full universe scan</span>
-      <a href='#newStocksSection' onclick='scrollToNewStocks(event)' class='hdr-badge' style='cursor:pointer;text-decoration:none;background:var(--new-bg);border-color:var(--new-border);color:var(--new-text)'>✦ 10 New Stocks &rarr;</a>
+      <a href='#newStocksSection' onclick='scrollToNewStocks(event)' class='hdr-badge' style='cursor:pointer;text-decoration:none;background:var(--new-bg);border-color:var(--new-border);color:var(--new-text)'>✦ 30 New Stocks &rarr;</a>
     </div>
   </div>
   <div class="date-pill" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)">04 Dec 2026</div>
@@ -695,20 +696,20 @@ html { scroll-behavior: smooth; }
 <div class="kpi-strip">
   <div class="kpi" style="--accent:var(--rose)">
     <div class="kpi-lbl">New RS Highs</div>
-    <div class="kpi-val">51</div>
-    <div class="kpi-hint">of 2020 scanned</div>
+    <div class="kpi-val">97</div>
+    <div class="kpi-hint">of 2499 scanned</div>
   </div>
   <div class="kpi" style="--accent:var(--indigo)">
     <div class="kpi-lbl">Hit Rate</div>
-    <div class="kpi-val">2.52%</div>
+    <div class="kpi-val">3.88%</div>
     <div class="kpi-hint">of full universe</div>
   </div>
   <div class="kpi" style="--accent:var(--emerald)">
     <div class="kpi-lbl">Also in Momentum</div>
-    <div class="kpi-val">29</div>
+    <div class="kpi-val">33</div>
     <div class="kpi-hint">already clear all 8 conditions</div>
   </div>
-  <a href='#newStocksSection' onclick='scrollToNewStocks(event)' class='kpi' style='--accent:var(--new-text);cursor:pointer;text-decoration:none;display:block'><div class='kpi-lbl'>New Appearances</div><div class='kpi-val'>10</div><div class='kpi-hint'>first time in 10 days</div></a>
+  <a href='#newStocksSection' onclick='scrollToNewStocks(event)' class='kpi' style='--accent:var(--new-text);cursor:pointer;text-decoration:none;display:block'><div class='kpi-lbl'>New Appearances</div><div class='kpi-val'>30</div><div class='kpi-hint'>first time in 10 days</div></a>
 </div>
 
 <div class="callout">
@@ -723,12 +724,13 @@ html { scroll-behavior: smooth; }
   <div class="tbl-head">
     <div>
       <span class="tbl-title">New RS High</span>
-      <span class="tbl-count tbl-title">[51]</span>
+      <span class="tbl-count tbl-title">[97]</span>
     </div>
     <div class="controls">
       <div class="legend-row">
         <div class="leg"><div class="leg-dot" style="background:var(--new-border)"></div>✦ New (10-day)</div>
       </div>
+      <select class="search mcap-select" id="mcapFilter" onchange="filterRows()" title="Filter by market cap"><option value="all">All Market Caps</option><option value="small">&lt; ₹1,000 Cr</option><option value="mid">₹1,000 – ₹1,00,000 Cr</option><option value="large">₹1,00,000 Cr +</option></select>
       <input class="search" id="searchInput" type="text"
              placeholder="Search symbol / industry…" oninput="filterRows()"/>
     </div>
@@ -747,67 +749,52 @@ html { scroll-behavior: smooth; }
       </tr></thead>
       <tbody id="tableBody">
             <tr class="srow"
-              data-sym="CUPID" data-close="439.9" data-rs="100.0"
-              data-indgrp="Personal Products" data-ind="">
-              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
-              <td>
-                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3ACUPID" target="_blank" rel="noopener">CUPID<span class="ib-badge">RS+</span></a>
-              </td>
-              <td class="r" style="font-family:var(--mono)">₹439.90</td>
-              <td class="r"><span class="pill pill-rose">100.0</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">100.0</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
-              <td><span class="pill pill-green">✓ In Momentum</span></td>
-            </tr>
-            <tr class="srow is-new"
-              data-sym="AHLWEST" data-close="533.1" data-rs="99.72"
-              data-indgrp="Leisure Services" data-ind="">
-              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
-              <td>
-                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3AAHLWEST" target="_blank" rel="noopener">AHLWEST<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
-              </td>
-              <td class="r" style="font-family:var(--mono)">₹533.10</td>
-              <td class="r"><span class="pill pill-rose">99.7</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">99.7</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">59d history</td>
-              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
-            </tr>
-            <tr class="srow"
-              data-sym="RATNAVEER" data-close="480.05" data-rs="99.33"
+              data-sym="SUPREMEENG" data-close="7.49" data-rs="100.0" data-tmc="190.71"
               data-indgrp="Industrial Products" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3ARATNAVEER" target="_blank" rel="noopener">RATNAVEER<span class="ib-badge">RS+</span></a>
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ASUPREMEENG" target="_blank" rel="noopener">SUPREMEENG<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹480.05</td>
-              <td class="r"><span class="pill pill-rose">99.3</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">99.3</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">59d history</td>
+              <td class="r" style="font-family:var(--mono)">₹7.49</td>
+              <td class="r"><span class="pill pill-rose">100.0</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">100.0</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">40d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="RUBICON" data-close="1980.2" data-rs="99.21"
+              data-sym="BAFNAPH" data-close="660.2" data-rs="99.58" data-tmc="1593.02"
               data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3ARUBICON" target="_blank" rel="noopener">RUBICON<span class="ib-badge">RS+</span></a>
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ABAFNAPH" target="_blank" rel="noopener">BAFNAPH<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹1,980.20</td>
-              <td class="r"><span class="pill pill-rose">99.2</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">99.2</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">26d history</td>
+              <td class="r" style="font-family:var(--mono)">₹660.20</td>
+              <td class="r"><span class="pill pill-rose">99.6</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">99.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">48d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="SBCL" data-close="1181.2" data-rs="98.65"
+              data-sym="NINSYS" data-close="1143.9" data-rs="98.6" data-tmc="2228.01"
+              data-indgrp="IT - Software" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ANINSYS" target="_blank" rel="noopener">NINSYS<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹1,143.90</td>
+              <td class="r"><span class="pill pill-rose">98.6</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">98.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.4</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">53d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="SBCL" data-close="1181.2" data-rs="98.41" data-tmc="6804.21"
               data-indgrp="Industrial Products" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -815,59 +802,14 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ASBCL" target="_blank" rel="noopener">SBCL<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹1,181.20</td>
-              <td class="r"><span class="pill pill-rose">98.7</span></td>
+              <td class="r"><span class="pill pill-rose">98.4</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">98.3</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">58d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="DIACABS" data-close="381.95" data-rs="98.54"
-              data-indgrp="Electrical Equipment" data-ind="">
-              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
-              <td>
-                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADIACABS" target="_blank" rel="noopener">DIACABS<span class="ib-badge">RS+</span></a>
-              </td>
-              <td class="r" style="font-family:var(--mono)">₹381.95</td>
-              <td class="r"><span class="pill pill-rose">98.5</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">98.4</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
-              <td><span class="pill pill-green">✓ In Momentum</span></td>
-            </tr>
-            <tr class="srow"
-              data-sym="AVADHSUGAR" data-close="932.25" data-rs="97.64"
-              data-indgrp="Agricultural Food & other Products" data-ind="">
-              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
-              <td>
-                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3AAVADHSUGAR" target="_blank" rel="noopener">AVADHSUGAR<span class="ib-badge">RS+</span></a>
-              </td>
-              <td class="r" style="font-family:var(--mono)">₹932.25</td>
-              <td class="r"><span class="pill pill-rose">97.6</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">97.6</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
-              <td><span class="pill pill-green">✓ In Momentum</span></td>
-            </tr>
-            <tr class="srow"
-              data-sym="MANAKSTEEL" data-close="139.54" data-rs="97.2"
-              data-indgrp="Ferrous Metals" data-ind="">
-              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
-              <td>
-                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3AMANAKSTEEL" target="_blank" rel="noopener">MANAKSTEEL<span class="ib-badge">RS+</span></a>
-              </td>
-              <td class="r" style="font-family:var(--mono)">₹139.54</td>
-              <td class="r"><span class="pill pill-rose">97.2</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">97.0</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.2</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
-              <td><span class="pill pill-green">✓ In Momentum</span></td>
-            </tr>
-            <tr class="srow"
-              data-sym="ICIL" data-close="681.5" data-rs="96.58"
+              data-sym="ICIL" data-close="681.5" data-rs="96.54" data-tmc="13497.4"
               data-indgrp="Textiles & Apparels" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -875,29 +817,14 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AICIL" target="_blank" rel="noopener">ICIL<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹681.50</td>
-              <td class="r"><span class="pill pill-rose">96.6</span></td>
+              <td class="r"><span class="pill pill-rose">96.5</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">96.5</td>
               <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="WELSPUNLIV" data-close="283.9" data-rs="96.41"
-              data-indgrp="Textiles & Apparels" data-ind="">
-              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
-              <td>
-                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3AWELSPUNLIV" target="_blank" rel="noopener">WELSPUNLIV<span class="ib-badge">RS+</span></a>
-              </td>
-              <td class="r" style="font-family:var(--mono)">₹283.90</td>
-              <td class="r"><span class="pill pill-rose">96.4</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">96.4</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">50d history</td>
-              <td><span class="pill pill-green">✓ In Momentum</span></td>
-            </tr>
-            <tr class="srow"
-              data-sym="AKUMS" data-close="850.9" data-rs="95.29"
+              data-sym="AKUMS" data-close="850.9" data-rs="95.28" data-tmc="13392.65"
               data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -912,7 +839,7 @@ html { scroll-behavior: smooth; }
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="STLNETWORK" data-close="46.06" data-rs="95.18"
+              data-sym="STLNETWORK" data-close="46.06" data-rs="95.24" data-tmc="2248.23"
               data-indgrp="Telecom - Services" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -922,12 +849,12 @@ html { scroll-behavior: smooth; }
               <td class="r" style="font-family:var(--mono)">₹46.06</td>
               <td class="r"><span class="pill pill-rose">95.2</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">94.5</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.7</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.8</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">54d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="DIVISLAB" data-close="12841.0" data-rs="94.95"
+              data-sym="DIVISLAB" data-close="12841.0" data-rs="95.1" data-tmc="340888.2"
               data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -935,29 +862,29 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ADIVISLAB" target="_blank" rel="noopener">DIVISLAB<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹12,841.00</td>
-              <td class="r"><span class="pill pill-rose">95.0</span></td>
+              <td class="r"><span class="pill pill-rose">95.1</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">94.6</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.3</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.5</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="KRISHNADEF" data-close="1525.4" data-rs="94.56"
-              data-indgrp="Aerospace & Defense" data-ind="">
+              data-sym="FROG" data-close="325.95" data-rs="94.86" data-tmc="475.26"
+              data-indgrp="Telecom -  Equipment & Accessories" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3AKRISHNADEF" target="_blank" rel="noopener">KRISHNADEF<span class="ib-badge">RS+</span></a>
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AFROG" target="_blank" rel="noopener">FROG<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹1,525.40</td>
-              <td class="r"><span class="pill pill-rose">94.6</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">93.1</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.4</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">57d history</td>
+              <td class="r" style="font-family:var(--mono)">₹325.95</td>
+              <td class="r"><span class="pill pill-rose">94.9</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">94.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.7</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">53d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="SYNCOMF" data-close="29.95" data-rs="94.17"
+              data-sym="SYNCOMF" data-close="29.95" data-rs="94.02" data-tmc="2815.3"
               data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -965,14 +892,14 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ASYNCOMF" target="_blank" rel="noopener">SYNCOMF<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹29.95</td>
-              <td class="r"><span class="pill pill-rose">94.2</span></td>
+              <td class="r"><span class="pill pill-rose">94.0</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">93.0</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.0</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">58d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="IDEAFORGE" data-close="892.95" data-rs="93.94"
+              data-sym="IDEAFORGE" data-close="892.95" data-rs="93.69" data-tmc="4438.72"
               data-indgrp="Aerospace & Defense" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -980,14 +907,14 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AIDEAFORGE" target="_blank" rel="noopener">IDEAFORGE<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹892.95</td>
-              <td class="r"><span class="pill pill-rose">93.9</span></td>
+              <td class="r"><span class="pill pill-rose">93.7</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">93.6</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.3</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">59d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow"
-              data-sym="SHALPAINTS" data-close="119.15" data-rs="92.77"
+              data-sym="SHALPAINTS" data-close="119.15" data-rs="92.62" data-tmc="997.42"
               data-indgrp="Consumer Durables" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -995,44 +922,44 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ASHALPAINTS" target="_blank" rel="noopener">SHALPAINTS<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹119.15</td>
-              <td class="r"><span class="pill pill-rose">92.8</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">92.3</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.4</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
-              <td><span class="pill pill-green">✓ In Momentum</span></td>
-            </tr>
-            <tr class="srow"
-              data-sym="UTTAMSUGAR" data-close="405.1" data-rs="92.54"
-              data-indgrp="Agricultural Food & other Products" data-ind="">
-              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
-              <td>
-                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3AUTTAMSUGAR" target="_blank" rel="noopener">UTTAMSUGAR<span class="ib-badge">RS+</span></a>
-              </td>
-              <td class="r" style="font-family:var(--mono)">₹405.10</td>
-              <td class="r"><span class="pill pill-rose">92.5</span></td>
+              <td class="r"><span class="pill pill-rose">92.6</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">92.3</td>
               <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.3</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">50d history</td>
-              <td><span class="pill pill-green">✓ In Momentum</span></td>
-            </tr>
-            <tr class="srow"
-              data-sym="DALMIASUG" data-close="524.15" data-rs="91.87"
-              data-indgrp="Agricultural Food & other Products" data-ind="">
-              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
-              <td>
-                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADALMIASUG" target="_blank" rel="noopener">DALMIASUG<span class="ib-badge">RS+</span></a>
-              </td>
-              <td class="r" style="font-family:var(--mono)">₹524.15</td>
-              <td class="r"><span class="pill pill-rose">91.9</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">90.4</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.4</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="ANTHEM" data-close="1042.4" data-rs="91.25"
+              data-sym="HALEOSLABS" data-close="2412.4" data-rs="92.29" data-tmc="662.34"
+              data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AHALEOSLABS" target="_blank" rel="noopener">HALEOSLABS<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹2,412.40</td>
+              <td class="r"><span class="pill pill-rose">92.3</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">92.3</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">57d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="EIMCOELECO" data-close="2777.7" data-rs="92.25" data-tmc="1660.03"
+              data-indgrp="Industrial Manufacturing" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AEIMCOELECO" target="_blank" rel="noopener">EIMCOELECO<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹2,777.70</td>
+              <td class="r"><span class="pill pill-rose">92.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">92.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.2</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">54d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="ANTHEM" data-close="1042.4" data-rs="91.08" data-tmc="58742.16"
               data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1040,14 +967,44 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AANTHEM" target="_blank" rel="noopener">ANTHEM<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹1,042.40</td>
-              <td class="r"><span class="pill pill-rose">91.3</span></td>
+              <td class="r"><span class="pill pill-rose">91.1</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">90.3</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.9</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.7</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="AARTIPHARM" data-close="1119.5" data-rs="90.07"
+              data-sym="DALMIASUG" data-close="506.55" data-rs="90.57" data-tmc="4242.43"
+              data-indgrp="Agricultural Food & other Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADALMIASUG" target="_blank" rel="noopener">DALMIASUG<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹506.55</td>
+              <td class="r"><span class="pill pill-rose">90.6</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">90.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="ARIES" data-close="563.65" data-rs="90.24" data-tmc="706.72"
+              data-indgrp="Fertilizers & Agrochemicals" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AARIES" target="_blank" rel="noopener">ARIES<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹563.65</td>
+              <td class="r"><span class="pill pill-rose">90.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">90.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="AARTIPHARM" data-close="1119.5" data-rs="89.82" data-tmc="10151.61"
               data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1055,14 +1012,14 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AAARTIPHARM" target="_blank" rel="noopener">AARTIPHARM<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹1,119.50</td>
-              <td class="r"><span class="pill pill-rose">90.1</span></td>
+              <td class="r"><span class="pill pill-rose">89.8</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">87.6</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.2</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="AVTNPL" data-close="106.6" data-rs="89.12"
+              data-sym="AVTNPL" data-close="106.6" data-rs="89.02" data-tmc="1623.35"
               data-indgrp="Agricultural Food & other Products" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1070,29 +1027,59 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AAVTNPL" target="_blank" rel="noopener">AVTNPL<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹106.60</td>
-              <td class="r"><span class="pill pill-rose">89.1</span></td>
+              <td class="r"><span class="pill pill-rose">89.0</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">89.0</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="DIFFNKG" data-close="447.75" data-rs="87.1"
+              data-sym="HOLMARC" data-close="132.75" data-rs="88.14" data-tmc="133.41"
+              data-indgrp="Industrial Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AHOLMARC" target="_blank" rel="noopener">HOLMARC<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹132.75</td>
+              <td class="r"><span class="pill pill-rose">88.1</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">85.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.9</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">49d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="MAHESHWARI" data-close="74.28" data-rs="87.06" data-tmc="219.67"
+              data-indgrp="Diversified" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AMAHESHWARI" target="_blank" rel="noopener">MAHESHWARI<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹74.28</td>
+              <td class="r"><span class="pill pill-rose">87.1</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">86.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.6</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="DIFFNKG" data-close="442.75" data-rs="86.5" data-tmc="1675.76"
               data-indgrp="Industrial Products" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ADIFFNKG" target="_blank" rel="noopener">DIFFNKG<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹447.75</td>
-              <td class="r"><span class="pill pill-rose">87.1</span></td>
+              <td class="r" style="font-family:var(--mono)">₹442.75</td>
+              <td class="r"><span class="pill pill-rose">86.5</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">85.7</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.8</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="FLUOROCHEM" data-close="5180.3" data-rs="86.48"
+              data-sym="FLUOROCHEM" data-close="5180.3" data-rs="86.45" data-tmc="56905.6"
               data-indgrp="Chemicals & Petrochemicals" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1102,12 +1089,27 @@ html { scroll-behavior: smooth; }
               <td class="r" style="font-family:var(--mono)">₹5,180.30</td>
               <td class="r"><span class="pill pill-rose">86.5</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">85.3</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.1</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="URBANCO" data-close="197.42" data-rs="84.97"
+              data-sym="NAHARSPING" data-close="296.4" data-rs="85.61" data-tmc="1048.42"
+              data-indgrp="Textiles & Apparels" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ANAHARSPING" target="_blank" rel="noopener">NAHARSPING<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹296.40</td>
+              <td class="r"><span class="pill pill-rose">85.6</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">85.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.5</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="URBANCO" data-close="197.42" data-rs="85.43" data-tmc="33609.51"
               data-indgrp="Retailing" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1115,14 +1117,44 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AURBANCO" target="_blank" rel="noopener">URBANCO<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹197.42</td>
-              <td class="r"><span class="pill pill-rose">85.0</span></td>
+              <td class="r"><span class="pill pill-rose">85.4</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">84.0</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.0</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.4</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">44d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="NECCLTD" data-close="28.52" data-rs="84.18"
+              data-sym="ISFT" data-close="121.0" data-rs="85.19" data-tmc="199.54"
+              data-indgrp="Retailing" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AISFT" target="_blank" rel="noopener">ISFT<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹121.00</td>
+              <td class="r"><span class="pill pill-rose">85.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">84.6</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.6</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="ARIS" data-close="202.25" data-rs="84.77" data-tmc="1654.28"
+              data-indgrp="Other Construction Materials" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AARIS" target="_blank" rel="noopener">ARIS<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹202.25</td>
+              <td class="r"><span class="pill pill-rose">84.8</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">84.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.3</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="NECCLTD" data-close="28.52" data-rs="84.73" data-tmc="298.03"
               data-indgrp="Transport Services" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1130,29 +1162,29 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ANECCLTD" target="_blank" rel="noopener">NECCLTD<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹28.52</td>
-              <td class="r"><span class="pill pill-rose">84.2</span></td>
+              <td class="r"><span class="pill pill-rose">84.7</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">83.9</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.3</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.8</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">57d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow"
-              data-sym="FINEORG" data-close="6109.0" data-rs="83.01"
-              data-indgrp="Chemicals & Petrochemicals" data-ind="">
+              data-sym="FORCEMOT" data-close="22920.0" data-rs="82.53" data-tmc="29904.02"
+              data-indgrp="Automobiles" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3AFINEORG" target="_blank" rel="noopener">FINEORG<span class="ib-badge">RS+</span></a>
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AFORCEMOT" target="_blank" rel="noopener">FORCEMOT<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹6,109.00</td>
-              <td class="r"><span class="pill pill-rose">83.0</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">82.0</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.0</td>
+              <td class="r" style="font-family:var(--mono)">₹22,920.00</td>
+              <td class="r"><span class="pill pill-rose">82.5</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">81.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.8</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
-              <td><span class="pill pill-green">✓ In Momentum</span></td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow"
-              data-sym="MOTILALOFS" data-close="1240.7" data-rs="82.22"
+              data-sym="MOTILALOFS" data-close="1240.7" data-rs="82.39" data-tmc="74811.38"
               data-indgrp="Capital Markets" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1160,74 +1192,224 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AMOTILALOFS" target="_blank" rel="noopener">MOTILALOFS<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹1,240.70</td>
-              <td class="r"><span class="pill pill-rose">82.2</span></td>
+              <td class="r"><span class="pill pill-rose">82.4</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">81.2</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.2</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="PDSL" data-close="465.35" data-rs="80.65"
+              data-sym="FINEORG" data-close="5989.5" data-rs="82.06" data-tmc="18730.18"
+              data-indgrp="Chemicals & Petrochemicals" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AFINEORG" target="_blank" rel="noopener">FINEORG<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹5,989.50</td>
+              <td class="r"><span class="pill pill-rose">82.1</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">82.0</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="PPLPHARMA" data-close="249.01" data-rs="81.78" data-tmc="33151.9"
+              data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3APPLPHARMA" target="_blank" rel="noopener">PPLPHARMA<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹249.01</td>
+              <td class="r"><span class="pill pill-rose">81.8</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">81.7</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="TPLPLASTEH" data-close="87.6" data-rs="81.32" data-tmc="638.14"
+              data-indgrp="Industrial Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ATPLPLASTEH" target="_blank" rel="noopener">TPLPLASTEH<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹87.60</td>
+              <td class="r"><span class="pill pill-rose">81.3</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">80.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.8</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">51d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="RPPL" data-close="23.92" data-rs="81.27" data-tmc="178.11"
+              data-indgrp="Industrial Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ARPPL" target="_blank" rel="noopener">RPPL<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹23.92</td>
+              <td class="r"><span class="pill pill-rose">81.3</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">80.7</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.6</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">59d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="FIDEL" data-close="176.0" data-rs="80.29" data-tmc="233.76"
+              data-indgrp="IT - Software" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AFIDEL" target="_blank" rel="noopener">FIDEL<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹176.00</td>
+              <td class="r"><span class="pill pill-rose">80.3</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">79.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.4</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">52d history</td>
+              <td><span class="pill pill-green">✓ In Momentum</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="PDSL" data-close="465.5" data-rs="79.73" data-tmc="6582.86"
               data-indgrp="Textiles & Apparels" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
                    href="https://www.tradingview.com/chart/?symbol=NSE%3APDSL" target="_blank" rel="noopener">PDSL<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹465.35</td>
-              <td class="r"><span class="pill pill-rose">80.7</span></td>
+              <td class="r" style="font-family:var(--mono)">₹465.50</td>
+              <td class="r"><span class="pill pill-rose">79.7</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">79.0</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.7</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.7</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="KMSUGAR" data-close="35.88" data-rs="80.43"
-              data-indgrp="Agricultural Food & other Products" data-ind="">
+              data-sym="MANAKCOAT" data-close="170.35" data-rs="79.31" data-tmc="1864.21"
+              data-indgrp="Industrial Products" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3AKMSUGAR" target="_blank" rel="noopener">KMSUGAR<span class="ib-badge">RS+</span></a>
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AMANAKCOAT" target="_blank" rel="noopener">MANAKCOAT<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹35.88</td>
-              <td class="r"><span class="pill pill-rose">80.4</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">79.7</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.8</td>
+              <td class="r" style="font-family:var(--mono)">₹170.35</td>
+              <td class="r"><span class="pill pill-rose">79.3</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">78.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.9</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="MAGADSUGAR" data-close="627.15" data-rs="79.75"
-              data-indgrp="Agricultural Food & other Products" data-ind="">
+              data-sym="HAL" data-close="5452.0" data-rs="77.21" data-tmc="364616.13"
+              data-indgrp="Aerospace & Defense" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3AMAGADSUGAR" target="_blank" rel="noopener">MAGADSUGAR<span class="ib-badge">RS+</span></a>
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AHAL" target="_blank" rel="noopener">HAL<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹627.15</td>
-              <td class="r"><span class="pill pill-rose">79.8</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">77.9</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.8</td>
+              <td class="r" style="font-family:var(--mono)">₹5,452.00</td>
+              <td class="r"><span class="pill pill-rose">77.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">76.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.4</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow"
-              data-sym="UDS" data-close="217.61" data-rs="72.8"
+              data-sym="ARVSMART" data-close="700.05" data-rs="76.41" data-tmc="3191.69"
+              data-indgrp="Realty" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AARVSMART" target="_blank" rel="noopener">ARVSMART<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹700.05</td>
+              <td class="r"><span class="pill pill-rose">76.4</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">75.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.9</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="KECL" data-close="125.48" data-rs="73.89" data-tmc="795.18"
+              data-indgrp="Electrical Equipment" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AKECL" target="_blank" rel="noopener">KECL<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹125.48</td>
+              <td class="r"><span class="pill pill-rose">73.9</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">72.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="UDS" data-close="219.89" data-rs="73.84" data-tmc="1456.97"
               data-indgrp="Commercial Services & Supplies" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AUDS" target="_blank" rel="noopener">UDS<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹217.61</td>
-              <td class="r"><span class="pill pill-rose">72.8</span></td>
+              <td class="r" style="font-family:var(--mono)">₹219.89</td>
+              <td class="r"><span class="pill pill-rose">73.8</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">72.7</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.2</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">49d history</td>
               <td><span class="pill pill-green">✓ In Momentum</span></td>
             </tr>
             <tr class="srow is-new"
-              data-sym="SAHANA" data-close="1023.45" data-rs="65.84"
+              data-sym="COSMOFIRST" data-close="790.35" data-rs="69.69" data-tmc="2072.55"
+              data-indgrp="Industrial Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ACOSMOFIRST" target="_blank" rel="noopener">COSMOFIRST<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹790.35</td>
+              <td class="r"><span class="pill pill-rose">69.7</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">69.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.6</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="DEEPAKFERT" data-close="1521.5" data-rs="68.71" data-tmc="19207.09"
+              data-indgrp="Chemicals & Petrochemicals" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADEEPAKFERT" target="_blank" rel="noopener">DEEPAKFERT<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹1,521.50</td>
+              <td class="r"><span class="pill pill-rose">68.7</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">68.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.2</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="TREL" data-close="28.84" data-rs="68.01" data-tmc="708.59"
+              data-indgrp="Transport Services" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ATREL" target="_blank" rel="noopener">TREL<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹28.84</td>
+              <td class="r"><span class="pill pill-rose">68.0</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">64.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+3.2</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">38d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="SAHANA" data-close="1023.45" data-rs="67.59" data-tmc="1080.71"
               data-indgrp="IT - Services" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1235,14 +1417,134 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ASAHANA" target="_blank" rel="noopener">SAHANA<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹1,023.45</td>
-              <td class="r"><span class="pill pill-rose">65.8</span></td>
+              <td class="r"><span class="pill pill-rose">67.6</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">65.3</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.3</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">58d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
+            <tr class="srow is-new"
+              data-sym="AFFORDABLE" data-close="232.87" data-rs="67.21" data-tmc="262.18"
+              data-indgrp="Industrial Manufacturing" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AAFFORDABLE" target="_blank" rel="noopener">AFFORDABLE<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹232.87</td>
+              <td class="r"><span class="pill pill-rose">67.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">62.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+4.8</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">47d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
             <tr class="srow"
-              data-sym="DEEPAKNTR" data-close="1596.4" data-rs="60.12"
+              data-sym="ENRIN" data-close="3359.8" data-rs="66.6" data-tmc="119649.37"
+              data-indgrp="Electrical Equipment" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AENRIN" target="_blank" rel="noopener">ENRIN<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹3,359.80</td>
+              <td class="r"><span class="pill pill-rose">66.6</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">66.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">58d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="POWERMECH" data-close="2519.6" data-rs="66.42" data-tmc="7990.07"
+              data-indgrp="Construction" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3APOWERMECH" target="_blank" rel="noopener">POWERMECH<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹2,519.60</td>
+              <td class="r"><span class="pill pill-rose">66.4</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">66.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.2</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="GFLLIMITED" data-close="64.04" data-rs="66.32" data-tmc="699.85"
+              data-indgrp="Finance" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AGFLLIMITED" target="_blank" rel="noopener">GFLLIMITED<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹64.04</td>
+              <td class="r"><span class="pill pill-rose">66.3</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">66.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.3</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">47d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="S&SPOWER" data-close="265.2" data-rs="66.09" data-tmc="325.08"
+              data-indgrp="Electrical Equipment" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AS&SPOWER" target="_blank" rel="noopener">S&SPOWER<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹265.20</td>
+              <td class="r"><span class="pill pill-rose">66.1</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">64.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.3</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">54d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="EXCELINDUS" data-close="975.25" data-rs="64.46" data-tmc="1232.37"
+              data-indgrp="Chemicals & Petrochemicals" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AEXCELINDUS" target="_blank" rel="noopener">EXCELINDUS<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹975.25</td>
+              <td class="r"><span class="pill pill-rose">64.5</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">63.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.3</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="DOLLEX" data-close="41.24" data-rs="64.18" data-tmc="164.71"
+              data-indgrp="Agricultural Food & other Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADOLLEX" target="_blank" rel="noopener">DOLLEX<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹41.24</td>
+              <td class="r"><span class="pill pill-rose">64.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">61.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+3.0</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">54d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="HIKAL" data-close="227.78" data-rs="61.65" data-tmc="2808.54"
+              data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AHIKAL" target="_blank" rel="noopener">HIKAL<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹227.78</td>
+              <td class="r"><span class="pill pill-rose">61.7</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">60.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.9</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="DEEPAKNTR" data-close="1596.4" data-rs="61.23" data-tmc="21773.79"
               data-indgrp="Chemicals & Petrochemicals" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1250,14 +1552,14 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ADEEPAKNTR" target="_blank" rel="noopener">DEEPAKNTR<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹1,596.40</td>
-              <td class="r"><span class="pill pill-rose">60.1</span></td>
+              <td class="r"><span class="pill pill-rose">61.2</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">58.9</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.3</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.4</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow"
-              data-sym="GATEWAY" data-close="57.07" data-rs="59.67"
+              data-sym="GATEWAY" data-close="57.07" data-rs="60.91" data-tmc="2851.47"
               data-indgrp="Transport Services" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1265,44 +1567,89 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AGATEWAY" target="_blank" rel="noopener">GATEWAY<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹57.07</td>
-              <td class="r"><span class="pill pill-rose">59.7</span></td>
+              <td class="r"><span class="pill pill-rose">60.9</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">56.9</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+4.0</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow is-new"
-              data-sym="BEDMUTHA" data-close="103.97" data-rs="59.45"
+              data-sym="BEDMUTHA" data-close="103.87" data-rs="59.83" data-tmc="335.45"
               data-indgrp="Industrial Products" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ABEDMUTHA" target="_blank" rel="noopener">BEDMUTHA<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹103.97</td>
-              <td class="r"><span class="pill pill-rose">59.5</span></td>
+              <td class="r" style="font-family:var(--mono)">₹103.87</td>
+              <td class="r"><span class="pill pill-rose">59.8</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">58.6</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.9</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.3</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
-            <tr class="srow"
-              data-sym="SAATVIKGL" data-close="415.45" data-rs="58.83"
-              data-indgrp="Electrical Equipment" data-ind="">
+            <tr class="srow is-new"
+              data-sym="DUGLOBAL" data-close="29.9" data-rs="59.36" data-tmc="208.63"
+              data-indgrp="Leisure Services" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3ASAATVIKGL" target="_blank" rel="noopener">SAATVIKGL<span class="ib-badge">RS+</span></a>
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADUGLOBAL" target="_blank" rel="noopener">DUGLOBAL<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹415.45</td>
-              <td class="r"><span class="pill pill-rose">58.8</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">58.3</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.5</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">44d history</td>
+              <td class="r" style="font-family:var(--mono)">₹29.90</td>
+              <td class="r"><span class="pill pill-rose">59.4</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">56.0</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+3.3</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">48d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="EVEREADY" data-close="323.45" data-rs="57.87" data-tmc="2309.64"
+              data-indgrp="Household Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AEVEREADY" target="_blank" rel="noopener">EVEREADY<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹323.45</td>
+              <td class="r"><span class="pill pill-rose">57.9</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">57.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.7</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow is-new"
-              data-sym="CHEMPLASTS" data-close="272.8" data-rs="53.0"
+              data-sym="STEELCITY" data-close="86.36" data-rs="57.64" data-tmc="130.36"
+              data-indgrp="Capital Markets" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ASTEELCITY" target="_blank" rel="noopener">STEELCITY<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹86.36</td>
+              <td class="r"><span class="pill pill-rose">57.6</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">52.9</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+4.8</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">40d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="SKP" data-close="201.05" data-rs="55.49" data-tmc="326.11"
+              data-indgrp="Industrial Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ASKP" target="_blank" rel="noopener">SKP<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹201.05</td>
+              <td class="r"><span class="pill pill-rose">55.5</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">53.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.3</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">42d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="CHEMPLASTS" data-close="272.8" data-rs="53.85" data-tmc="4313.23"
               data-indgrp="Chemicals & Petrochemicals" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1310,29 +1657,29 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ACHEMPLASTS" target="_blank" rel="noopener">CHEMPLASTS<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹272.80</td>
-              <td class="r"><span class="pill pill-rose">53.0</span></td>
+              <td class="r"><span class="pill pill-rose">53.9</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">47.3</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+5.7</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+6.6</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow is-new"
-              data-sym="RUSHIL" data-close="22.0" data-rs="52.1"
-              data-indgrp="Consumer Durables" data-ind="">
+              data-sym="NAHARPOLY" data-close="237.08" data-rs="51.19" data-tmc="580.92"
+              data-indgrp="Industrial Products" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3ARUSHIL" target="_blank" rel="noopener">RUSHIL<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ANAHARPOLY" target="_blank" rel="noopener">NAHARPOLY<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹22.00</td>
-              <td class="r"><span class="pill pill-rose">52.1</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">49.4</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.7</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">58d history</td>
+              <td class="r" style="font-family:var(--mono)">₹237.08</td>
+              <td class="r"><span class="pill pill-rose">51.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">49.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.6</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow is-new"
-              data-sym="ACI" data-close="480.15" data-rs="49.86"
+              data-sym="ACI" data-close="480.15" data-rs="50.91" data-tmc="5927.85"
               data-indgrp="Chemicals & Petrochemicals" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1340,14 +1687,74 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AACI" target="_blank" rel="noopener">ACI<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹480.15</td>
-              <td class="r"><span class="pill pill-rose">49.9</span></td>
+              <td class="r"><span class="pill pill-rose">50.9</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">42.3</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+7.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+8.6</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="SHOPERSTOP" data-close="393.45" data-rs="50.58" data-tmc="4216.47"
+              data-indgrp="Retailing" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ASHOPERSTOP" target="_blank" rel="noopener">SHOPERSTOP<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹393.45</td>
+              <td class="r"><span class="pill pill-rose">50.6</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">49.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.2</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">57d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="DEVYANI" data-close="125.61" data-rs="49.46" data-tmc="15486.96"
+              data-indgrp="Leisure Services" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADEVYANI" target="_blank" rel="noopener">DEVYANI<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹125.61</td>
+              <td class="r"><span class="pill pill-rose">49.5</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">49.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.2</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow"
-              data-sym="TATACHEM" data-close="709.1" data-rs="45.2"
+              data-sym="COHANCE" data-close="520.45" data-rs="48.81" data-tmc="19726.72"
+              data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ACOHANCE" target="_blank" rel="noopener">COHANCE<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹520.45</td>
+              <td class="r"><span class="pill pill-rose">48.8</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">47.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.4</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="RADIOCITY" data-close="6.16" data-rs="48.2" data-tmc="205.68"
+              data-indgrp="Entertainment" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ARADIOCITY" target="_blank" rel="noopener">RADIOCITY<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹6.16</td>
+              <td class="r"><span class="pill pill-rose">48.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">46.6</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.6</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">56d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="TATACHEM" data-close="709.1" data-rs="46.24" data-tmc="18064.77"
               data-indgrp="Chemicals & Petrochemicals" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1355,14 +1762,44 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ATATACHEM" target="_blank" rel="noopener">TATACHEM<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹709.10</td>
-              <td class="r"><span class="pill pill-rose">45.2</span></td>
+              <td class="r"><span class="pill pill-rose">46.2</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">43.6</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.6</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.6</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">48d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
+            <tr class="srow is-new"
+              data-sym="DYNPRO" data-close="233.02" data-rs="45.87" data-tmc="286.35"
+              data-indgrp="Chemicals & Petrochemicals" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADYNPRO" target="_blank" rel="noopener">DYNPRO<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹233.02</td>
+              <td class="r"><span class="pill pill-rose">45.9</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">44.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.7</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
             <tr class="srow"
-              data-sym="KITEX" data-close="185.11" data-rs="44.7"
+              data-sym="PROSTARM" data-close="138.81" data-rs="45.73" data-tmc="829.66"
+              data-indgrp="Electrical Equipment" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3APROSTARM" target="_blank" rel="noopener">PROSTARM<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹138.81</td>
+              <td class="r"><span class="pill pill-rose">45.7</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">44.0</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.8</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">58d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="KITEX" data-close="185.11" data-rs="45.63" data-tmc="3692.94"
               data-indgrp="Textiles & Apparels" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1370,14 +1807,29 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AKITEX" target="_blank" rel="noopener">KITEX<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹185.11</td>
-              <td class="r"><span class="pill pill-rose">44.7</span></td>
+              <td class="r"><span class="pill pill-rose">45.6</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">41.9</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+3.8</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow"
-              data-sym="AMRUTANJAN" data-close="572.15" data-rs="39.15"
+              data-sym="LIBERTSHOE" data-close="251.64" data-rs="41.24" data-tmc="418.28"
+              data-indgrp="Consumer Durables" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ALIBERTSHOE" target="_blank" rel="noopener">LIBERTSHOE<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹251.64</td>
+              <td class="r"><span class="pill pill-rose">41.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">39.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="AMRUTANJAN" data-close="572.15" data-rs="40.87" data-tmc="1654.12"
               data-indgrp="Pharmaceuticals & Biotechnology" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1385,44 +1837,29 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AAMRUTANJAN" target="_blank" rel="noopener">AMRUTANJAN<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹572.15</td>
-              <td class="r"><span class="pill pill-rose">39.1</span></td>
+              <td class="r"><span class="pill pill-rose">40.9</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">35.1</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+4.0</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+5.8</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
-            <tr class="srow is-new"
-              data-sym="STUDDS" data-close="461.5" data-rs="38.42"
-              data-indgrp="Auto Components" data-ind="">
-              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
-              <td>
-                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3ASTUDDS" target="_blank" rel="noopener">STUDDS<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
-              </td>
-              <td class="r" style="font-family:var(--mono)">₹461.50</td>
-              <td class="r"><span class="pill pill-rose">38.4</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">33.0</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+5.4</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">13d history</td>
-              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
-            </tr>
             <tr class="srow"
-              data-sym="SNOWMAN" data-close="35.82" data-rs="38.14"
-              data-indgrp="Transport Services" data-ind="">
+              data-sym="TECHNOE" data-close="990.8" data-rs="40.03" data-tmc="11358.98"
+              data-indgrp="Construction" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
-                   href="https://www.tradingview.com/chart/?symbol=NSE%3ASNOWMAN" target="_blank" rel="noopener">SNOWMAN<span class="ib-badge">RS+</span></a>
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ATECHNOE" target="_blank" rel="noopener">TECHNOE<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹35.82</td>
-              <td class="r"><span class="pill pill-rose">38.1</span></td>
-              <td class="r" style="font-family:var(--mono);color:var(--muted)">34.7</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+3.5</td>
-              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">56d history</td>
+              <td class="r" style="font-family:var(--mono)">₹990.80</td>
+              <td class="r"><span class="pill pill-rose">40.0</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">38.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.7</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">50d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow is-new"
-              data-sym="SHK" data-close="140.04" data-rs="37.75"
+              data-sym="SHK" data-close="140.04" data-rs="39.61" data-tmc="1938.44"
               data-indgrp="Chemicals & Petrochemicals" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1430,29 +1867,59 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ASHK" target="_blank" rel="noopener">SHK<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹140.04</td>
-              <td class="r"><span class="pill pill-rose">37.7</span></td>
+              <td class="r"><span class="pill pill-rose">39.6</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">31.0</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+6.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+8.6</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">59d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow"
-              data-sym="DHUNINV" data-close="1013.9" data-rs="36.79"
+              data-sym="DHUNINV" data-close="1021.15" data-rs="38.95" data-tmc="618.19"
               data-indgrp="Finance" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ADHUNINV" target="_blank" rel="noopener">DHUNINV<span class="ib-badge">RS+</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹1,013.90</td>
-              <td class="r"><span class="pill pill-rose">36.8</span></td>
+              <td class="r" style="font-family:var(--mono)">₹1,021.15</td>
+              <td class="r"><span class="pill pill-rose">39.0</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">36.7</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.2</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow"
-              data-sym="DCXINDIA" data-close="151.98" data-rs="35.95"
+              data-sym="FOCUS" data-close="59.99" data-rs="38.39" data-tmc="420.59"
+              data-indgrp="Consumer Durables" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AFOCUS" target="_blank" rel="noopener">FOCUS<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹59.99</td>
+              <td class="r"><span class="pill pill-rose">38.4</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">27.9</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+10.5</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">53d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="MICEL" data-close="35.49" data-rs="38.21" data-tmc="1057.19"
+              data-indgrp="Industrial Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AMICEL" target="_blank" rel="noopener">MICEL<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹35.49</td>
+              <td class="r"><span class="pill pill-rose">38.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">36.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">53d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="DCXINDIA" data-close="151.98" data-rs="37.69" data-tmc="1692.85"
               data-indgrp="Aerospace & Defense" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1460,14 +1927,14 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3ADCXINDIA" target="_blank" rel="noopener">DCXINDIA<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹151.98</td>
-              <td class="r"><span class="pill pill-rose">36.0</span></td>
+              <td class="r"><span class="pill pill-rose">37.7</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">35.5</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.2</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow is-new"
-              data-sym="OLAELEC" data-close="34.11" data-rs="35.67"
+              data-sym="OLAELEC" data-close="34.11" data-rs="37.46" data-tmc="15787.5"
               data-indgrp="Automobiles" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1475,29 +1942,149 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AOLAELEC" target="_blank" rel="noopener">OLAELEC<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹34.11</td>
-              <td class="r"><span class="pill pill-rose">35.7</span></td>
+              <td class="r"><span class="pill pill-rose">37.5</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">34.6</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.8</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="NDGL" data-close="2712.0" data-rs="35.82" data-tmc="271.19"
+              data-indgrp="Finance" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ANDGL" target="_blank" rel="noopener">NDGL<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹2,712.00</td>
+              <td class="r"><span class="pill pill-rose">35.8</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">33.7</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">59d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="MADRASFERT" data-close="61.35" data-rs="35.54" data-tmc="973.05"
+              data-indgrp="Fertilizers & Agrochemicals" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AMADRASFERT" target="_blank" rel="noopener">MADRASFERT<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹61.35</td>
+              <td class="r"><span class="pill pill-rose">35.5</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">35.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.4</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
             <tr class="srow is-new"
-              data-sym="VARDMNPOLY" data-close="5.09" data-rs="27.37"
+              data-sym="HCL-INSYS" data-close="10.89" data-rs="30.92" data-tmc="351.93"
+              data-indgrp="IT - Hardware" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AHCL-INSYS" target="_blank" rel="noopener">HCL-INSYS<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹10.89</td>
+              <td class="r"><span class="pill pill-rose">30.9</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">28.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.1</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">47d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="ZODIACLOTH" data-close="68.7" data-rs="30.69" data-tmc="189.1"
+              data-indgrp="Textiles & Apparels" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AZODIACLOTH" target="_blank" rel="noopener">ZODIACLOTH<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹68.70</td>
+              <td class="r"><span class="pill pill-rose">30.7</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">30.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.3</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">44d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="DPSCLTD" data-close="8.15" data-rs="30.03" data-tmc="779.03"
+              data-indgrp="Power" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADPSCLTD" target="_blank" rel="noopener">DPSCLTD<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹8.15</td>
+              <td class="r"><span class="pill pill-rose">30.0</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">29.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.7</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="ROHLTD" data-close="295.4" data-rs="27.04" data-tmc="806.99"
+              data-indgrp="Leisure Services" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AROHLTD" target="_blank" rel="noopener">ROHLTD<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹295.40</td>
+              <td class="r"><span class="pill pill-rose">27.0</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">27.0</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.0</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">59d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="VARDMNPOLY" data-close="4.99" data-rs="26.76" data-tmc="258.28"
               data-indgrp="Textiles & Apparels" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
                 <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AVARDMNPOLY" target="_blank" rel="noopener">VARDMNPOLY<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
               </td>
-              <td class="r" style="font-family:var(--mono)">₹5.09</td>
-              <td class="r"><span class="pill pill-rose">27.4</span></td>
+              <td class="r" style="font-family:var(--mono)">₹4.99</td>
+              <td class="r"><span class="pill pill-rose">26.8</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">25.6</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.2</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">44d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr>
+            <tr class="srow is-new"
+              data-sym="JKLAKSHMI" data-close="530.0" data-rs="21.39" data-tmc="6587.72"
+              data-indgrp="Cement & Cement Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AJKLAKSHMI" target="_blank" rel="noopener">JKLAKSHMI<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹530.00</td>
+              <td class="r"><span class="pill pill-rose">21.4</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">19.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.9</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="SERVOTECH" data-close="63.57" data-rs="20.41" data-tmc="1435.7"
+              data-indgrp="Electrical Equipment" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ASERVOTECH" target="_blank" rel="noopener">SERVOTECH<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹63.57</td>
+              <td class="r"><span class="pill pill-rose">20.4</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">18.4</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.0</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">58d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
             <tr class="srow"
-              data-sym="MCLOUD" data-close="22.88" data-rs="16.88"
+              data-sym="MCLOUD" data-close="22.88" data-rs="19.66" data-tmc="1347.79"
               data-indgrp="IT - Software" data-ind="">
               <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
               <td>
@@ -1505,10 +2092,115 @@ html { scroll-behavior: smooth; }
                    href="https://www.tradingview.com/chart/?symbol=NSE%3AMCLOUD" target="_blank" rel="noopener">MCLOUD<span class="ib-badge">RS+</span></a>
               </td>
               <td class="r" style="font-family:var(--mono)">₹22.88</td>
-              <td class="r"><span class="pill pill-rose">16.9</span></td>
+              <td class="r"><span class="pill pill-rose">19.7</span></td>
               <td class="r" style="font-family:var(--mono);color:var(--muted)">10.7</td>
-              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+6.2</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+9.0</td>
               <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="FOODSIN" data-close="50.73" data-rs="19.48" data-tmc="363.98"
+              data-indgrp="Food Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AFOODSIN" target="_blank" rel="noopener">FOODSIN<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹50.73</td>
+              <td class="r"><span class="pill pill-rose">19.5</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">18.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+1.3</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="CENTRUM" data-close="20.13" data-rs="19.2" data-tmc="973.66"
+              data-indgrp="Finance" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ACENTRUM" target="_blank" rel="noopener">CENTRUM<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹20.13</td>
+              <td class="r"><span class="pill pill-rose">19.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">18.6</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.6</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="DECCANCE" data-close="495.2" data-rs="15.18" data-tmc="687.63"
+              data-indgrp="Cement & Cement Products" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ADECCANCE" target="_blank" rel="noopener">DECCANCE<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹495.20</td>
+              <td class="r"><span class="pill pill-rose">15.2</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">12.8</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+2.4</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="KAMOPAINTS" data-close="4.15" data-rs="10.88" data-tmc="134.89"
+              data-indgrp="Consumer Durables" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AKAMOPAINTS" target="_blank" rel="noopener">KAMOPAINTS<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹4.15</td>
+              <td class="r"><span class="pill pill-rose">10.9</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">10.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.7</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">54d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="FIRSTCRY" data-close="172.64" data-rs="8.92" data-tmc="9013.37"
+              data-indgrp="Retailing" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AFIRSTCRY" target="_blank" rel="noopener">FIRSTCRY<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹172.64</td>
+              <td class="r"><span class="pill pill-rose">8.9</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">8.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.4</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">60d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow is-new"
+              data-sym="VIKRAMSOLR" data-close="147.08" data-rs="8.27" data-tmc="5329.51"
+              data-indgrp="Electrical Equipment" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3AVIKRAMSOLR" target="_blank" rel="noopener">VIKRAMSOLR<span class="ib-badge">RS+</span> <span class="sym-new-star">✦ NEW</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹147.08</td>
+              <td class="r"><span class="pill pill-rose">8.3</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">8.1</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.2</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">47d history</td>
+              <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
+            </tr>
+            <tr class="srow"
+              data-sym="RELINFRA" data-close="59.28" data-rs="1.82" data-tmc="2543.32"
+              data-indgrp="Power" data-ind="">
+              <td class="star-td"><button type="button" class="wl-star" onclick="toggleStar(this)" title="Add to Watchlist">☆</button></td>
+              <td>
+                <a class="sym-tag" style="background:var(--rose-lt);border-color:var(--rose-mid);color:var(--rose)"
+                   href="https://www.tradingview.com/chart/?symbol=NSE%3ARELINFRA" target="_blank" rel="noopener">RELINFRA<span class="ib-badge">RS+</span></a>
+              </td>
+              <td class="r" style="font-family:var(--mono)">₹59.28</td>
+              <td class="r"><span class="pill pill-rose">1.8</span></td>
+              <td class="r" style="font-family:var(--mono);color:var(--muted)">1.5</td>
+              <td class="r" style="font-family:var(--mono);color:var(--emerald);font-weight:600">+0.3</td>
+              <td class="c" style="font-family:var(--mono);color:var(--subtle);font-size:.72rem">59d history</td>
               <td><span class="pill" style="background:var(--surface-2);border-color:var(--border);color:var(--muted)">Not yet</span></td>
             </tr></tbody>
     </table>
@@ -1537,12 +2229,25 @@ html { scroll-behavior: smooth; }
 <script>
 
 function filterRows() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  document.querySelectorAll('#tableBody .srow').forEach(r => {
+  const q  = document.getElementById('searchInput').value.toLowerCase();
+  const mcEl = document.getElementById('mcapFilter');
+  const mc = mcEl ? mcEl.value : 'all';
+  document.querySelectorAll('#tableBody .srow, #newStocksBody .srow').forEach(r => {
     const sym    = (r.dataset.sym    || '').toLowerCase();
     const indgrp = (r.dataset.indgrp || '').toLowerCase();
     const ind    = (r.dataset.ind    || '').toLowerCase();
-    r.style.display = (sym.includes(q)||indgrp.includes(q)||ind.includes(q)) ? '' : 'none';
+    const textOk = sym.includes(q) || indgrp.includes(q) || ind.includes(q);
+
+    let capOk = true;
+    if (mc !== 'all') {
+      const raw = r.dataset.tmc;
+      const v = (raw === undefined || raw === '' || raw === 'null') ? NaN : parseFloat(raw);
+      if (isNaN(v))           capOk = false;          // unknown market cap -> hidden while a cap filter is on
+      else if (mc === 'small') capOk = v < 1000;
+      else if (mc === 'mid')   capOk = v >= 1000 && v <= 100000;
+      else if (mc === 'large') capOk = v > 100000;
+    }
+    r.style.display = (textOk && capOk) ? '' : 'none';
   });
 }
 
