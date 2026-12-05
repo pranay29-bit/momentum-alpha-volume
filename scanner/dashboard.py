@@ -434,6 +434,7 @@ header h1 {
   border-color: var(--ACCENT1);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ACCENT1) 12%, transparent);
 }
+.mcap-select { width: auto; cursor: pointer; padding-right: 1.6rem; }
 .legend-row { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; }
 .leg { display: flex; align-items: center; gap: .3rem; font-size: .68rem; color: var(--muted); }
 .leg-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
@@ -782,15 +783,71 @@ document.querySelectorAll('#mainTable thead th').forEach(th => {
 
 _FILTER_JS = """
 function filterRows() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  document.querySelectorAll('#tableBody .srow').forEach(r => {
+  const q  = document.getElementById('searchInput').value.toLowerCase();
+  const mcEl = document.getElementById('mcapFilter');
+  const mc = mcEl ? mcEl.value : 'all';
+  document.querySelectorAll('#tableBody .srow, #newStocksBody .srow').forEach(r => {
     const sym    = (r.dataset.sym    || '').toLowerCase();
     const indgrp = (r.dataset.indgrp || '').toLowerCase();
     const ind    = (r.dataset.ind    || '').toLowerCase();
-    r.style.display = (sym.includes(q)||indgrp.includes(q)||ind.includes(q)) ? '' : 'none';
+    const textOk = sym.includes(q) || indgrp.includes(q) || ind.includes(q);
+
+    let capOk = true;
+    if (mc !== 'all') {
+      const raw = r.dataset.tmc;
+      const v = (raw === undefined || raw === '' || raw === 'null') ? NaN : parseFloat(raw);
+      if (isNaN(v))           capOk = false;          // unknown market cap -> hidden while a cap filter is on
+      else if (mc === 'small') capOk = v < 1000;
+      else if (mc === 'mid')   capOk = v >= 1000 && v <= 100000;
+      else if (mc === 'large') capOk = v > 100000;
+    }
+    r.style.display = (textOk && capOk) ? '' : 'none';
   });
 }
 """
+
+# Market-cap dropdown shown next to the search box on every dashboard.
+# Values are in ₹ Crore (rows carry data-tmc in Cr).
+_MCAP_FILTER_HTML = (
+    '<select class="search mcap-select" id="mcapFilter" onchange="filterRows()" '
+    'title="Filter by market cap">'
+    '<option value="all">All Market Caps</option>'
+    '<option value="small">&lt; ₹1,000 Cr</option>'
+    '<option value="mid">₹1,000 – ₹1,00,000 Cr</option>'
+    '<option value="large">₹1,00,000 Cr +</option>'
+    '</select>'
+)
+
+
+# Market-cap lookup for dashboards whose input frame has no market-cap column
+# (Volume, New RS High). Reads data/market_cap_cache.csv, which is refreshed
+# daily from the NSE bhavcopy by scripts/update_mcap_from_bhavcopy.py.
+_MCAP_MAP: dict | None = None
+
+
+def _mcap_map() -> dict:
+    global _MCAP_MAP
+    if _MCAP_MAP is None:
+        _MCAP_MAP = {}
+        try:
+            path = Path(__file__).resolve().parent.parent / "data" / "market_cap_cache.csv"
+            if path.exists():
+                c = pd.read_csv(path).dropna(subset=["total_market_cap_cr"])
+                _MCAP_MAP = c.drop_duplicates("symbol", keep="last").set_index("symbol")["total_market_cap_cr"].to_dict()
+        except Exception as exc:
+            logger.warning("Could not load market-cap cache for dashboard filter: %s", exc)
+    return _MCAP_MAP
+
+
+def _row_tmc(row) -> float:
+    """Market cap (₹ Cr) for a row: its own column if present, else the cache."""
+    v = row.get("total_market_cap_cr", np.nan)
+    if _safe(v):
+        return float(v)
+    sym = str(row.get("symbol", ""))
+    v = _mcap_map().get(sym if sym.endswith(".NS") else sym + ".NS", np.nan)
+    return float(v) if _safe(v) else np.nan
+
 
 # Populates the "✦ New Stocks (Last 10 Days)" table at the bottom of the
 # page by cloning the header + any .is-new rows out of the main table —
@@ -1196,6 +1253,7 @@ def build_passing_dashboard(
         <div class="leg"><div class="leg-dot" style="background:var(--red)"></div>Close ≤ EMA10</div>
         <div class="leg"><div class="leg-dot" style="background:var(--new-border)"></div>✦ New (10-day)</div>
       </div>
+      {_MCAP_FILTER_HTML}
       <input class="search" id="searchInput" type="text"
              placeholder="Search symbol / industry…" oninput="filterRows()"/>
     </div>
@@ -1448,6 +1506,7 @@ def build_passing_ema10_dashboard(
       <div class="legend-row">
         <div class="leg"><div class="leg-dot" style="background:var(--new-border)"></div>✦ New (10-day)</div>
       </div>
+      {_MCAP_FILTER_HTML}
       <input class="search" id="searchInput" type="text"
              placeholder="Search symbol / industry…" oninput="filterRows()"/>
     </div>
@@ -1572,6 +1631,7 @@ def build_volume_action_dashboard(
         snort_flag = 1 if is_snort else 0
         result_date = str(row.get("result_date", "—"))
         price_band = str(row.get("price_band", "—"))
+        tmc        = _row_tmc(row)
 
         close_s  = f"₹{float(close):,.2f}" if _safe(close) else "N/A"
         rs_s     = f"{float(rs):.1f}"       if _safe(rs)    else "N/A"
@@ -1592,7 +1652,7 @@ def build_volume_action_dashboard(
         rows_html += f"""
         <tr class="srow{new_cls}"
           data-sym="{sym}" data-band="{price_band}" data-close="{_r(close)}" data-relvol="{_r(relvol)}"
-          data-snort="{snort_flag}" data-rs="{_r(rs)}">
+          data-snort="{snort_flag}" data-rs="{_r(rs)}" data-tmc="{_r(tmc)}">
           {_star_cell()}
           <td>
             <a class="sym-tag" style="background:var(--blue-lt);border-color:var(--blue-mid);color:var(--blue)"
@@ -1671,6 +1731,7 @@ def build_volume_action_dashboard(
         <div class="leg"><div class="leg-dot" style="background:var(--amber)"></div>🔥 Bull Snort</div>
         <div class="leg"><div class="leg-dot" style="background:var(--new-border)"></div>✦ New (10-day)</div>
       </div>
+      {_MCAP_FILTER_HTML}
       <input class="search" id="searchInput" type="text"
              placeholder="Search symbol…" oninput="filterRows()"/>
     </div>
@@ -1839,6 +1900,7 @@ def build_rocket_dashboard(
       <div class="legend-row">
         <div class="leg"><div class="leg-dot" style="background:var(--new-border)"></div>✦ New (10-day)</div>
       </div>
+      {_MCAP_FILTER_HTML}
       <input class="search" id="searchInput" type="text"
              placeholder="Search symbol / industry…" oninput="filterRows()"/>
     </div>
@@ -1920,6 +1982,7 @@ def build_new_rs_high_dashboard(
             hist_days = row.get("rs_high_history_days", np.nan)
             also_mom  = bool(row.get("all_conditions_met", False))
             ind_grp   = str(row.get("industry_group", "")) or "—"
+            tmc       = _row_tmc(row)
 
             close_s    = f"₹{float(close):,.2f}" if _safe(close) else "N/A"
             rs_s       = f"{float(rs):.1f}"       if _safe(rs)    else "N/A"
@@ -1934,7 +1997,7 @@ def build_new_rs_high_dashboard(
 
             rows_html += f"""
             <tr class="srow{new_cls}"
-              data-sym="{sym}" data-close="{_r(close)}" data-rs="{_r(rs)}"
+              data-sym="{sym}" data-close="{_r(close)}" data-rs="{_r(rs)}" data-tmc="{_r(tmc)}"
               data-indgrp="{ind_grp}" data-ind="">
               {_star_cell()}
               <td>
@@ -2012,6 +2075,7 @@ def build_new_rs_high_dashboard(
       <div class="legend-row">
         <div class="leg"><div class="leg-dot" style="background:var(--new-border)"></div>✦ New (10-day)</div>
       </div>
+      {_MCAP_FILTER_HTML}
       <input class="search" id="searchInput" type="text"
              placeholder="Search symbol / industry…" oninput="filterRows()"/>
     </div>
@@ -2169,6 +2233,7 @@ def build_stage4_dashboard(
       <div class="legend-row">
         <div class="leg"><div class="leg-dot" style="background:var(--new-border)"></div>✦ New (10-day)</div>
       </div>
+      {_MCAP_FILTER_HTML}
       <input class="search" id="searchInput" type="text"
              placeholder="Search symbol / industry…" oninput="filterRows()"/>
     </div>
