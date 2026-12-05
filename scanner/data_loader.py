@@ -13,6 +13,7 @@ import time
 from math import ceil
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yfinance as yf
 
@@ -114,6 +115,44 @@ def _chunk(lst: list, n: int):
         yield lst[i : i + n]
 
 
+def _period_returns(close: pd.Series) -> dict:
+    """
+    % price return over 1D / 1W / 1M / 3M / 6M / 1Y, measured from the last
+    close on or before (latest date - offset). NaN when the history does not
+    reach back far enough. Used by the home-page sector leaderboard.
+    """
+    out = {f"ret_{k}_pct": np.nan for k in ("1d", "1w", "1m", "3m", "6m", "1y")}
+    try:
+        c = close.dropna()
+        if len(c) < 2:
+            return out
+        idx = pd.DatetimeIndex(c.index)
+        if idx.tz is not None:
+            idx = idx.tz_localize(None)
+        c = pd.Series(c.values.astype(float), index=idx).sort_index()
+        last_date, last = c.index[-1], c.iloc[-1]
+
+        def _ret(base_pos_or_date):
+            if isinstance(base_pos_or_date, int):
+                base = c.iloc[base_pos_or_date]
+            else:
+                pos = c.index.searchsorted(base_pos_or_date, side="right") - 1
+                if pos < 0:          # history does not reach back that far
+                    return np.nan
+                base = c.iloc[pos]
+            return float((last / base - 1.0) * 100.0) if base and not pd.isna(base) else np.nan
+
+        out["ret_1d_pct"] = _ret(-2)
+        out["ret_1w_pct"] = _ret(last_date - pd.Timedelta(days=7))
+        out["ret_1m_pct"] = _ret(last_date - pd.DateOffset(months=1))
+        out["ret_3m_pct"] = _ret(last_date - pd.DateOffset(months=3))
+        out["ret_6m_pct"] = _ret(last_date - pd.DateOffset(months=6))
+        out["ret_1y_pct"] = _ret(last_date - pd.DateOffset(years=1))
+    except Exception:
+        pass
+    return out
+
+
 def _process_symbol(sym: str, data: pd.DataFrame, is_multi: bool) -> dict | None:
     try:
         df_sym = data[sym].copy() if is_multi else data.copy()
@@ -169,6 +208,7 @@ def _process_symbol(sym: str, data: pd.DataFrame, is_multi: bool) -> dict | None
             "inside_bar":     inside_bar,
             "is_52w_high":    is_52w_high_close,
             "is_52w_low":     is_52w_low_close,
+            **_period_returns(close_series),
         }
     except Exception as exc:
         logger.error("Error processing %s: %r", sym, exc)
