@@ -2364,6 +2364,125 @@ h1{{font-size:1.7rem;font-weight:700;letter-spacing:-.03em;margin-bottom:.35rem}
     logger.info("Main index page → %s", out_path)
 
 
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  HOMEPAGE WIDGET — Sector leaders (top Industry Groups / Industries by return)
+# ─────────────────────────────────────────────────────────────────────────────
+
+_SEC_PERIODS = [("1d", "1 Day"), ("1w", "1 Week"), ("1m", "1 Month"),
+                ("3m", "3 Months"), ("6m", "6 Months"), ("1y", "1 Year")]
+
+
+def _sec_card(period_label: str, rows: list[dict]) -> str:
+    if not rows:
+        body = '<div class="sec-empty">Not enough data</div>'
+    else:
+        items = []
+        for i, r in enumerate(rows, start=1):
+            ret = r["ret"]
+            cls = "sec-pos" if ret >= 0 else "sec-neg"
+            name = html.escape(r["name"])
+            items.append(
+                f'<li class="sec-row"><span class="sec-rank">{i}</span>'
+                f'<span class="sec-name" title="{name} · {r["n"]} stocks">{name}</span>'
+                f'<span class="sec-n">{r["n"]}</span>'
+                f'<span class="sec-ret {cls}">{ret:+.2f}%</span></li>'
+            )
+        body = '<ol class="sec-list">' + "".join(items) + "</ol>"
+    return (f'<div class="sec-pcard"><div class="sec-ptitle">{period_label}'
+            f'<span class="sec-pcols">stocks · avg return</span></div>{body}</div>')
+
+
+def build_sector_leaders(stats: dict | None) -> str:
+    """
+    Home-page fragment: top-5 Industry Groups and Industries for 1D / 1W / 1M /
+    3M / 6M / 1Y, ranked by the average % price return of their stocks above the
+    market-cap floor. `stats` is the dict returned by scanner.sector_returns.run().
+    """
+    if not stats:
+        return ""
+
+    def _panel(level_key: str, shown: bool) -> str:
+        cards = "".join(_sec_card(lbl, stats[level_key].get(k, [])) for k, lbl in _SEC_PERIODS)
+        return f'<div class="sec-panel" id="sec-panel-{level_key}"{"" if shown else " hidden"}><div class="sec-grid">{cards}</div></div>'
+
+    floor = stats.get("min_mcap_cr", 1000)
+    floor_s = f"₹{floor:,.0f} Cr"
+    subtitle = (
+        f"Average price return of stocks above {floor_s} market cap ({stats.get('n_eligible', 0):,} stocks), "
+        f"equal-weighted · groups with fewer than {stats.get('min_stocks', 3)} qualifying stocks are skipped · "
+        f"as of {html.escape(str(stats.get('as_of', '')))}"
+    )
+    return f"""
+<div class="sec-section" id="sec-section">
+  <div class="sec-titlebar">
+    <div class="sec-titlewrap">
+      <div class="sec-eyebrow"><span class="sec-dot"></span>SECTOR ANALYSIS</div>
+      <h2 class="sec-heading">Sector Leaders</h2>
+      <p class="sec-sub">{subtitle}</p>
+    </div>
+    <div class="sec-toggle" role="tablist">
+      <button class="sec-tab active" id="sec-tab-groups" onclick="secSwitch('groups')">Industry Group</button>
+      <button class="sec-tab" id="sec-tab-industries" onclick="secSwitch('industries')">Industry</button>
+    </div>
+  </div>
+  <div class="sec-card">
+    {_panel("groups", True)}
+    {_panel("industries", False)}
+  </div>
+</div>
+{_SEC_STYLE}
+{_SEC_SCRIPT}
+"""
+
+
+_SEC_SCRIPT = """
+<script>
+function secSwitch(level) {
+  ['groups', 'industries'].forEach(function (l) {
+    var p = document.getElementById('sec-panel-' + l);
+    var t = document.getElementById('sec-tab-' + l);
+    if (p) p.hidden = (l !== level);
+    if (t) t.classList.toggle('active', l === level);
+  });
+}
+</script>
+"""
+
+_SEC_STYLE = """
+<style>
+.sec-section{max-width:1120px;margin:0 auto 2rem;padding:0 1.5rem;}
+.sec-titlebar{display:flex;justify-content:space-between;align-items:flex-start;gap:1.25rem;flex-wrap:wrap;margin-bottom:1rem;}
+.sec-titlewrap{min-width:220px;flex:1;}
+.sec-eyebrow{display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.62rem;font-weight:700;
+             letter-spacing:.14em;color:var(--emerald);margin-bottom:.4rem;}
+.sec-dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px var(--emerald-lt);}
+.sec-heading{font-family:var(--sans);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:var(--text);margin-bottom:.3rem;}
+.sec-sub{font-family:var(--sans);font-size:.78rem;color:var(--muted);max-width:720px;line-height:1.55;}
+.sec-toggle{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface);}
+.sec-tab{font-family:var(--mono);font-size:.72rem;font-weight:600;padding:.5rem 1rem;border:0;background:transparent;
+         color:var(--muted);cursor:pointer;}
+.sec-tab.active{background:var(--emerald);color:#fff;}
+.sec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.1rem;}
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;}
+.sec-pcard{border:1px solid var(--border);border-radius:var(--radius-sm);padding:.8rem .9rem;min-width:0;}
+.sec-ptitle{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-size:.82rem;
+            font-weight:700;color:var(--text);margin-bottom:.55rem;}
+.sec-pcols{font-family:var(--mono);font-size:.56rem;font-weight:500;color:var(--subtle);letter-spacing:.04em;}
+.sec-list{list-style:none;margin:0;padding:0;}
+.sec-row{display:flex;align-items:center;gap:.5rem;padding:.32rem 0;border-top:1px solid var(--border);font-family:var(--sans);font-size:.76rem;}
+.sec-row:first-child{border-top:0;}
+.sec-rank{font-family:var(--mono);font-size:.62rem;color:var(--subtle);width:.9rem;flex-shrink:0;}
+.sec-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);}
+.sec-n{font-family:var(--mono);font-size:.66rem;color:var(--subtle);flex-shrink:0;}
+.sec-ret{font-family:var(--mono);font-size:.74rem;font-weight:600;min-width:4.4rem;text-align:right;flex-shrink:0;}
+.sec-pos{color:var(--emerald);} .sec-neg{color:var(--red);}
+.sec-empty{font-family:var(--mono);font-size:.72rem;color:var(--muted);padding:.8rem 0;}
+@media (max-width:900px){.sec-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.sec-section{padding:0 1rem;}.sec-grid{grid-template-columns:1fr;}}
+</style>
+"""
+
 # ─────────────────────────────────────────────────────────────────────────────
 #  HOMEPAGE WIDGET — Industry Group → Industry → Stock (nested accordion)
 # ─────────────────────────────────────────────────────────────────────────────
