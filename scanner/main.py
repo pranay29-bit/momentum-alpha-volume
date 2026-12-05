@@ -23,7 +23,7 @@ import pandas as pd
 from .config     import DOCS_DIR
 from .data_loader import download_all, load_symbols
 from .nse_client  import enrich_with_market_caps, overlay_price_band_from_cache
-from .dashboard   import build_passing_dashboard, build_passing_ema10_dashboard, build_volume_action_dashboard, build_rocket_dashboard, build_industry_drilldown, build_new_rs_high_dashboard, build_stage4_dashboard, build_chartink_embed, build_ema_allocation_table
+from .dashboard   import build_passing_dashboard, build_passing_ema10_dashboard, build_volume_action_dashboard, build_rocket_dashboard, build_industry_drilldown, build_sector_leaders, build_new_rs_high_dashboard, build_stage4_dashboard, build_chartink_embed, build_ema_allocation_table
 from .ema_allocation import compute_ema_allocation_all
 from .result_calendar import get_result_date
 from .indicators  import get_market_sentiment
@@ -31,6 +31,7 @@ from . import net_new_highs as nnh
 from . import minervini_rank as mrank
 from . import new_rs_high
 from . import stage4_breakdown
+from . import sector_returns
 from . import holidays as nse_holidays
 
 # ── Logging ───────────────────────────────────────────────────────────────────
@@ -310,6 +311,13 @@ def run() -> None:
     logger.info("Computing Net New Highs breadth…")
     nnh_stats = nnh.run(df, date_display)
 
+    # ── 9c-2. Sector leaders (top Industry Groups / Industries by return) ─────
+    try:
+        sector_stats = sector_returns.run(df, out_dir, today_str)
+    except Exception as exc:
+        logger.warning("Sector returns failed: %s", exc)
+        sector_stats = None
+
     # ── 9d. Minervini composite ranking ───────────────────────────────────────
     if not passing.empty:
         logger.info("Ranking %d passing stocks…", len(passing))
@@ -342,7 +350,7 @@ def run() -> None:
         ranked = pd.DataFrame()
 
     # ── 10. Update docs/index.html  (GitHub Pages landing page) ───────────────
-    _update_index(today_str, out_dir, len(passing), len(passing_ema10), sentiment=sentiment, nnh_stats=nnh_stats, passing=passing)
+    _update_index(today_str, out_dir, len(passing), len(passing_ema10), sentiment=sentiment, nnh_stats=nnh_stats, passing=passing, sector_stats=sector_stats)
 
     # ── 10. Console summary ───────────────────────────────────────────────────
     logger.info("── SUMMARY ──────────────────────────────")
@@ -362,6 +370,7 @@ def _update_index(
     sentiment: dict | None = None,
     nnh_stats: dict | None = None,
     passing: pd.DataFrame | None = None,
+    sector_stats: dict | None = None,
 ) -> None:
     """Regenerate docs/index.html with a link to today's dashboards."""
     docs_root  = Path(DOCS_DIR)
@@ -449,6 +458,13 @@ def _update_index(
     except Exception as exc:
         logger.warning("Could not build industry drill-down widget: %s", exc)
         industry_html = ""
+
+    # ── Build the Sector Leaders widget (top industry groups / industries) ────
+    try:
+        sector_html = build_sector_leaders(sector_stats)
+    except Exception as exc:
+        logger.warning("Could not build sector leaders widget: %s", exc)
+        sector_html = ""
 
     # ── Build the Chartink live-screener embed widget ──────────────────────────
     try:
@@ -860,6 +876,8 @@ html {{ scroll-behavior: smooth; }}
 {chartink_html}
 
 {ema_alloc_html}
+
+{sector_html}
 
 {industry_html}
 
