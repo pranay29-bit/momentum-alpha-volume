@@ -157,26 +157,33 @@ function calculate() {
     return null;
   }
 
-  const riskAmount = riskType === "percent"
+  const budgetRisk = riskType === "percent"
     ? (portfolio * riskValue) / 100
     : riskValue;
 
   const riskPerShare = entry - stop;
   const riskPct = (riskPerShare / entry) * 100; // Entry-SL distance, in %
 
-  // Risk-based sizing: how many shares does the risk budget allow?
-  // No cap on the capital % a single position can use — the risk budget
-  // alone determines quantity.
-  const qty = Math.max(0, Math.floor(riskAmount / riskPerShare));
+  // Risk-based sizing, capped by capital: quantity can never cost more
+  // than the portfolio size, even if the risk budget would allow more.
+  const riskQty = Math.floor(budgetRisk / riskPerShare);
+  const maxAffordableQty = Math.floor(portfolio / entry);
+  const cappedByCapital = riskQty > maxAffordableQty;
+  const qty = Math.max(0, Math.min(riskQty, maxAffordableQty));
+
+  // Actual risk taken (lower than the budget when capped by capital)
+  const riskAmount = qty * riskPerShare;
 
   const capitalRequired = qty * entry;
   const capitalPct = (capitalRequired / portfolio) * 100;
 
   previewBox.style.display = "flex";
-  previewRiskAmount.textContent = formatINR(riskAmount);
+  previewRiskAmount.textContent = cappedByCapital
+    ? `${formatINR(riskAmount)} (budget ${formatINR(budgetRisk)}, capped by capital)`
+    : formatINR(riskAmount);
   previewRiskPerShare.textContent = riskPerShare.toFixed(2);
   previewRiskPct.textContent = riskPct.toFixed(2) + "%";
-  previewQty.textContent = qty;
+  previewQty.textContent = cappedByCapital ? `${qty} (capped by capital)` : qty;
   previewCapital.textContent = `${formatINR(capitalRequired)} (${capitalPct.toFixed(1)}% of portfolio)`;
 
   return { riskAmount, riskPerShare, riskPct, qty, capitalRequired, capitalPct };
